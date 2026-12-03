@@ -30,18 +30,17 @@
         <h1 id="hero-title">WildSLAM</h1>
         <h2>Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</h2>
         <ul class="authors" aria-label="Authors"><li>Fan Zhu</li><li>Zhisong Xu</li><li>Zhenjun Zhao</li><li>Ziyu Chen</li><li><a href="https://scholar.google.com/citations?user=j_sMzokAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Javier Civera on Google Scholar">Javier Civera</a></li><li><a href="https://scholar.google.com/citations?user=gn780jcAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Takayuki Okatani on Google Scholar">Takayuki Okatani</a></li></ul>
-        <div class="hero-actions"><a class="button primary" href="#explore"><i data-lucide="scan-eye"></i>Explore the results</a><a class="button ghost" href="#video"><i data-lucide="play"></i>Watch the film</a></div>
-      </div>
-      <div class="hero-bottom container"><span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span><span class="scene-credit">RGB input · YouTube video</span></div>
-    </section>
-
-    <div class="affiliation-band"><ul class="container affiliations" aria-label="Author institutions">
+        <ul class="affiliations" aria-label="Author institutions">
       <li><a href="https://www.tohoku.ac.jp/en/"><img src="assets/institutions/tohoku.png" alt="">Tohoku University</a></li>
       <li><a href="https://www.u-tokyo.ac.jp/en/"><img src="assets/institutions/utokyo.png" alt="">The University of Tokyo</a></li>
       <li><a href="https://www.unizar.es/"><img src="assets/institutions/unizar.ico" alt="">Universidad de Zaragoza</a></li>
       <li><a href="https://en.ustc.edu.cn/" aria-label="University of Science and Technology of China"><img src="assets/institutions/ustc.ico" alt=""><abbr title="University of Science and Technology of China">USTC</abbr></a></li>
       <li><a href="https://www.riken.jp/en/"><img src="assets/institutions/riken.png" alt="">RIKEN</a></li>
-    </ul></div>
+        </ul>
+        <div class="hero-actions"><a class="button primary" href="#explore"><i data-lucide="scan-eye"></i>Explore the results</a><a class="button ghost" href="#video"><i data-lucide="play"></i>Watch the film</a></div>
+      </div>
+      <div class="hero-bottom container"><span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span><span class="scene-credit">RGB input · YouTube video</span></div>
+    </section>
     <div class="metrics-band"><div class="container metrics">
       <div><strong>5<span>/6</span></strong><p>Lowest uncalibrated ATE<br>across the main benchmarks</p></div>
       <div><strong>&gt;60<span>%</span></strong><p>Lower Downtown ATE<br>than the next-best uncalibrated method</p></div>
@@ -60,16 +59,16 @@
     <section class="section container" id="explore">
       <div class="section-heading"><div><p class="eyebrow">Tracking &amp; mapping</p><h2>Moving scenes.<br>A consistent world.</h2></div><p>People move. Cameras move. WildSLAM estimates the camera trajectory and preserves static scene structure from a single RGB stream.</p></div>
       <div class="scene-tabs" role="tablist" aria-label="Reconstruction scenes">
-        <button role="tab" aria-selected="true" data-scene="night"><img src="assets/night-rgb.jpg" alt="" loading="lazy"><span>Urban night<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="city"><img src="assets/city-rgb.jpg" alt="" loading="lazy"><span>Winter street<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="indoor"><img src="assets/indoor-rgb.jpg" alt="" loading="lazy"><span>Indoor motion<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="people"><img src="assets/people-rgb.jpg" alt="" loading="lazy"><span>Dynamic hallway<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="street"><img src="assets/street-rgb.jpg" alt="" loading="lazy"><span>Snowy street<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="avenue"><img src="assets/avenue-rgb.jpg" alt="" loading="lazy"><span>Town square<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="portrait"><img src="assets/portrait-rgb.jpg" alt="" loading="lazy"><span>Rainy night<small>YouTube</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="game"><img src="assets/game-rgb.jpg" alt="" loading="lazy"><span>Follow camera<small>OmniWorld-Game</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="game-city"><img src="assets/game-city-rgb.jpg" alt="" loading="lazy"><span>Snowfield<small>OmniWorld-Game</small></span></button>
-        <button role="tab" aria-selected="false" data-scene="game-road"><img src="assets/game-road-rgb.jpg" alt="" loading="lazy"><span>Rocky trail<small>OmniWorld-Game</small></span></button>
+        <button role="tab" aria-selected="true" data-scene="night"><img src="assets/night-rgb.jpg" alt="" loading="lazy"><span>Urban night<small>YouTube (Tokyo Walking 2)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="city"><img src="assets/city-rgb.jpg" alt="" loading="lazy"><span>Winter street<small>YouTube (St. Moritz 5)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="indoor"><img src="assets/indoor-rgb.jpg" alt="" loading="lazy"><span>Indoor motion<small>YouTube (Tom Yum 2)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="people"><img src="assets/people-rgb.jpg" alt="" loading="lazy"><span>Dynamic hallway<small>YouTube (Tom Yum)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="street"><img src="assets/street-rgb.jpg" alt="" loading="lazy"><span>Snowy street<small>YouTube (St. Moritz 2)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="avenue"><img src="assets/avenue-rgb.jpg" alt="" loading="lazy"><span>Town square<small>YouTube (St. Moritz 4)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="portrait"><img src="assets/portrait-rgb.jpg" alt="" loading="lazy"><span>Rainy night<small>YouTube (Tokyo Walking 1)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game"><img src="assets/game-rgb.jpg" alt="" loading="lazy"><span>Grassland trail<small>OmniWorld-Game (a04ee9f627f9)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game-city"><img src="assets/game-city-rgb.jpg" alt="" loading="lazy"><span>Black Myth: Wukong<small>OmniWorld-Game (46c3d62be7f0)</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game-road"><img src="assets/game-road-rgb.jpg" alt="" loading="lazy"><span>Rocky trail<small>OmniWorld-Game (c271ea966b69)</small></span></button>
       </div>
       <div class="media-layout">
         <div class="input-stack">
@@ -128,7 +127,21 @@
       </div>
     </div></section>
 
-    <section class="section container" id="depth"><div class="section-heading"><div><p class="eyebrow">Beyond tracking</p><h2>Geometry that supports<br>video-depth estimation.</h2></div><p>WildSLAM poses support downstream video-depth optimization without supplied calibration. Static maps are reconstructed separately from native SLAM outputs.</p></div><div class="depth-layout"><button class="zoom-image" data-image="assets/depth_2frame.webp" data-title="Depth estimation comparison on Bonn"><img src="assets/depth_2frame.webp" loading="lazy" alt="Depth comparison on Bonn from the WildSLAM manuscript"></button><div class="depth-summary"><p class="eyebrow">Bonn Dynamic · Unknown intrinsics</p><div><strong>0.12</strong><span>Absolute relative error ↓</span></div><div><strong>0.22</strong><span>Log-RMSE ↓</span></div><div><strong>96.3<span>%</span></strong><span>Threshold accuracy δ₁.₂₅ ↑</span></div><p>Downstream MegaSaM depth optimization using WildSLAM-estimated poses, following the WildPose evaluation protocol.</p></div></div><details class="paper-figure"><summary>Static reconstruction comparison<i data-lucide="plus"></i></summary><button class="zoom-image" data-image="assets/reconstruction_youtube.webp" data-title="Static reconstruction comparison on YouTube videos"><img src="assets/reconstruction_youtube.webp" loading="lazy" alt="Matched-view static point-cloud comparisons from the manuscript"></button></details></section>
+    <section class="section container" id="depth"><div class="section-heading"><div><p class="eyebrow">Beyond tracking</p><h2>Geometry that supports<br>video-depth estimation.</h2></div><p>WildSLAM poses support downstream video-depth optimization without supplied calibration. Static maps are reconstructed separately from native SLAM outputs.</p></div><div class="depth-layout"><div class="depth-viewer">
+        <div class="depth-controls">
+          <label>Frame<select id="depth-frame"><option value="person240">Person tracking · 240</option><option value="box160">Moving box · 160</option></select></label>
+          <label>View<select id="depth-view"><option value="depth">Estimated depth</option><option value="relative_error">Relative error</option></select></label>
+          <label>Compare with<select id="depth-ref"><option value="wildpose">WildPose</option><option value="pi3mos">Pi3MOS-SLAM</option><option value="gt">Ground truth</option></select></label>
+        </div>
+        <div class="depth-wipe" id="depth-wipe">
+          <img id="depth-right" src="assets/depth/person240-wildslam_cvd_depth.png" width="512" height="384" alt="WildSLAM estimated depth, person tracking frame 240" loading="lazy">
+          <img id="depth-left" src="assets/depth/person240-wildpose_depth.png" width="512" height="384" alt="WildPose estimated depth, person tracking frame 240" loading="lazy">
+          <span class="wipe-label left" id="depth-left-label">WildPose</span><span class="wipe-label right">WildSLAM</span>
+          <span class="wipe-line"><i data-lucide="chevrons-left-right"></i></span>
+          <input id="depth-split" type="range" min="0" max="100" value="50" aria-label="Reveal comparison image">
+        </div>
+        <div class="depth-context"><figure><img id="depth-rgb" src="assets/depth/person240-rgb.png" width="512" height="384" alt="RGB input for selected frame" loading="lazy"><figcaption>RGB input</figcaption></figure><figure><img id="depth-gt" src="assets/depth/person240-gt_depth.png" width="512" height="384" alt="Ground-truth depth for selected frame" loading="lazy"><figcaption>Ground-truth depth</figcaption></figure></div>
+        </div><div class="depth-summary"><p class="eyebrow">Bonn Dynamic · Unknown intrinsics</p><div><strong>0.12</strong><span>Absolute relative error ↓</span></div><div><strong>0.22</strong><span>Log-RMSE ↓</span></div><div><strong>96.3<span>%</span></strong><span>Threshold accuracy δ₁.₂₅ ↑</span></div><p>Downstream MegaSaM depth optimization using WildSLAM-estimated poses, following the WildPose evaluation protocol.</p></div></div><details class="paper-figure"><summary>Original depth comparison<i data-lucide="plus"></i></summary><button class="zoom-image" data-image="assets/depth_2frame.webp" data-title="Depth estimation comparison on Bonn"><img src="assets/depth_2frame.webp" loading="lazy" alt="Depth comparison on Bonn from the WildSLAM manuscript"></button></details><details class="paper-figure"><summary>Static reconstruction comparison<i data-lucide="plus"></i></summary><button class="zoom-image" data-image="assets/reconstruction_youtube.webp" data-title="Static reconstruction comparison on YouTube videos"><img src="assets/reconstruction_youtube.webp" loading="lazy" alt="Matched-view static point-cloud comparisons from the manuscript"></button></details></section>
 
     <section class="film-band" id="video"><div class="section container"><div class="film-heading"><div><p class="eyebrow light">The complete story</p><h2>WildSLAM in motion.</h2></div><p>Motivation, method, and visual results.</p></div><video class="full-film" controls playsinline preload="none" poster="assets/presentation.jpg"><source src="assets/presentation.mp4" type="video/mp4"></video></div></section>
     <section class="resources container"><div><h2>Explore the research.</h2><p>WildSLAM: Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</p></div><div class="resource-links"><a href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i>Manuscript</a><a href="assets/supplementary.pdf" target="_blank" rel="noopener"><i data-lucide="files"></i>Supplementary material</a><a href="assets/presentation.mp4" download><i data-lucide="download"></i>Video</a><span class="unavailable"><i data-lucide="code-2"></i>Code · forthcoming</span></div></section>
