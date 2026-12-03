@@ -4,7 +4,7 @@
 .authors{display:flex;flex-wrap:wrap;gap:2px 0;max-width:100%;margin:22px 0 0;line-height:1.6;color:#fff;font-size:17px;text-shadow:0 1px 4px #17251d}
 .authors li{white-space:nowrap}
 .authors li:not(:last-child)::after{content:"·";padding:0 8px;color:#c7d5cd}
-.authors a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b1d8c7}
+.authors a{text-decoration:none}
 .authors a:hover,.authors a:focus-visible{color:#cef5db}
 .hero .affiliations{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:7px 16px;margin:9px 0 0}
 .affiliations a{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:550;color:#f1f5f3;text-shadow:0 1px 4px #17251d}

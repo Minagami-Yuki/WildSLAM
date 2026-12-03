@@ -55,13 +55,15 @@ export function mountPaperDetails() {
   split.addEventListener('input',updateSplit);updateSplit();
   const select=by('method-stage'),layer=by('method-hotspots'),flow=by('flow-paths');
   let chosen=4;
-  function show(index){
+  function show(index,mode='idle'){
     const [name,,edges,description,input,output]=stages[index];
     select.value=String(index);
     by('method-description').textContent=description;
     by('method-in').textContent=input;by('method-out').textContent=output;
-    for(const b of layer.children)b.setAttribute('aria-pressed',String(b.title===name));
-    flow.replaceChildren(...edges.flatMap(edge=>['flow-line','flow-pulse'].map(cls=>{
+    for(const b of layer.children)b.setAttribute('aria-pressed',String(mode!=='idle' && b.title===name));
+    if(mode==='idle'){flow.replaceChildren();return;}
+    const strokes=mode==='animate'?['flow-line','flow-pulse']:['flow-line'];
+    flow.replaceChildren(...edges.flatMap(edge=>strokes.map(cls=>{
       const p=document.createElementNS('http://www.w3.org/2000/svg','path');
       p.setAttribute('d',paths[edge]);p.setAttribute('class',cls);
       if(cls==='flow-line')p.setAttribute('marker-end','url(#flow-tip)');
@@ -72,13 +74,14 @@ export function mountPaperDetails() {
     const b=document.createElement('button');
     b.type='button';b.title=name;b.setAttribute('aria-label',name);
     b.style.cssText='left:'+x/24+'%;top:'+y/8.19+'%;width:'+w/24+'%;height:'+h/8.19+'%';
-    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i);});
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i,'animate');});
     b.addEventListener('pointerleave',()=>show(chosen));
-    b.addEventListener('focus',()=>show(i));b.addEventListener('blur',()=>show(chosen));
-    b.addEventListener('click',()=>{chosen=i;show(i);});layer.append(b);
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(i,'static');});
+    b.addEventListener('blur',()=>show(chosen));
+    b.addEventListener('click',e=>{chosen=i;show(i,e.pointerType==='mouse' && b.matches(':hover')?'animate':'static');});layer.append(b);
     select.add(new Option(name,i));
   });
-  select.addEventListener('change',()=>{chosen=Number(select.value);show(chosen);});show(chosen);
+  select.addEventListener('change',()=>{chosen=Number(select.value);show(chosen,'static');});show(chosen);
 
   function table(id,caption,headers,rows){
     const t=document.createElement('table'),cap=t.createCaption();cap.textContent=caption;cap.className='sr-only';
