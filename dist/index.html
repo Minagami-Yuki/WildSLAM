@@ -47,12 +47,18 @@
       <div><strong>3<span>/3</span></strong><p>Lowest focal error<br>across calibration benchmarks</p></div>
     </div></div>
 
-    <section class="teaser-band container" aria-labelledby="teaser-title">
+    <section class="teaser-band container" id="teaser" aria-labelledby="teaser-title">
       <p class="eyebrow">Research at a glance</p>
-      <h2 id="teaser-title">From moving video to a static world.</h2>
-      <figure>
-        <button class="zoom-image" data-image="assets/paper-teaser.webp" data-title="WildSLAM manuscript teaser" aria-label="Enlarge WildSLAM manuscript teaser"><img src="assets/paper-teaser.webp" alt="WildSLAM manuscript teaser: input video, dynamic-object removal, preserved static structure, reconstructed camera poses, and six-benchmark tracking comparison" loading="lazy"></button>
-        <figcaption class="figure-caption">Camera trajectories and static scene geometry from dynamic video, alongside uncalibrated tracking results across six benchmarks.</figcaption>
+      <div class="teaser-heading"><h2 id="teaser-title">From moving video to a static world.</h2><div>
+        <button type="button" class="icon-button" data-image="assets/paper-teaser.webp" data-title="WildSLAM manuscript teaser" title="Original paper figure" aria-label="Open original paper figure"><i data-lucide="image"></i></button>
+        <a class="icon-button" href="assets/teaser-replay/mapping-replay.mp4" download="WildSLAM-mapping-replay.mp4" title="Download mapping replay" aria-label="Download mapping replay"><i data-lucide="download"></i></a>
+      </div></div>
+      <figure class="teaser-replay">
+        <video id="teaser-film" controls playsinline preload="none" poster="assets/teaser-replay/poster.webp" width="1440" height="884" aria-label="RGB inputs, third-person map growth and corresponding keyframe point-cloud projections">
+          <source src="assets/teaser-replay/mapping-replay.mp4" type="video/mp4">
+        </video>
+        <div class="teaser-nav" id="teaser-nav" aria-label="Paper keyframes" role="group" hidden></div>
+        <figcaption class="figure-caption">OmniWorld-Game · Starting at view 1, the replay pauses at views 2–6. The growing map shows the latest available render; the paper viewpoint locates each keyframe on the final map.</figcaption>
       </figure>
     </section>
 

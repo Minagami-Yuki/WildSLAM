@@ -63,6 +63,15 @@
 .depth-context figure{margin:0;display:flex;align-items:center;gap:6px}
 .depth-context img{width:64px;height:48px}
 .depth-context figcaption{font-size:12px;color:var(--muted)}
+.teaser-heading,.teaser-heading>div,.teaser-nav{display:flex;align-items:center;gap:8px}
+.teaser-heading{justify-content:space-between;gap:16px;margin-bottom:18px}
+.teaser-heading h2{margin:0}.teaser-heading .icon-button{color:var(--green);background:#edf5ef;flex:none}
+.teaser-replay{margin:0}.teaser-replay video{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain;background:#f5f8f6}
+.teaser-nav{margin-top:12px;flex-wrap:wrap}.teaser-nav[hidden]{display:none}
+.teaser-nav button{min-height:36px;min-width:37px;padding:3px 8px;color:var(--muted);background:white;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:13px;font-variant-numeric:tabular-nums}
+.teaser-nav button[aria-pressed=true]{color:white;background:#126249;border-color:#126249}
+.teaser-nav button.teaser-view{margin-left:auto;color:var(--green);text-decoration:underline;text-underline-offset:3px;border:0}
+@media(max-width:600px){.teaser-heading{align-items:start}.teaser-heading h2{font-size:22px}.teaser-nav{gap:4px}.teaser-nav button{min-width:33px}.teaser-nav button.teaser-view{margin-left:0}}
 .scene-tabs button{min-width:0;height:auto}
 .scene-tabs button span,.scene-tabs button small{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:800px){.depth-layout{grid-template-columns:1fr}.hero .affiliations{column-gap:10px}}

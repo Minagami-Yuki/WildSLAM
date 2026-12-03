@@ -1,0 +1,42 @@
+{
+  "fps": 12,
+  "seconds": 30.666666666666668,
+  "chapters": [
+    {
+      "number": 1,
+      "frame": 62,
+      "mapFrame": 55,
+      "time": 0.0
+    },
+    {
+      "number": 2,
+      "frame": 169,
+      "mapFrame": 149,
+      "time": 2.25
+    },
+    {
+      "number": 3,
+      "frame": 246,
+      "mapFrame": 246,
+      "time": 6.0
+    },
+    {
+      "number": 4,
+      "frame": 725,
+      "mapFrame": 725,
+      "time": 11.166666666666666
+    },
+    {
+      "number": 5,
+      "frame": 1223,
+      "mapFrame": 1217,
+      "time": 16.666666666666668
+    },
+    {
+      "number": 6,
+      "frame": 2638,
+      "mapFrame": 2635,
+      "time": 28.666666666666668
+    }
+  ]
+}

@@ -19,6 +19,15 @@ assert.ok(!html.includes('Recovery, with verification'));
 assert.ok(html.includes('class="method-overview"'));
 assert.ok(html.includes('id="trajectory-rgb"'));
 assert.ok(html.includes('assets/paper-teaser.webp'));
+const replay=new URL('assets/teaser-replay/',root);
+const {chapters,fps,seconds}=JSON.parse(fs.readFileSync(new URL('timing.json',replay),'utf8'));
+assert.deepEqual(chapters.map(c=>c.frame),[62,169,246,725,1223,2638]);
+assert.ok(fps>0 && seconds>=chapters.at(-1).time+2);
+chapters.forEach((c,i)=>{
+  assert.equal(c.number,i+1);
+  assert.ok(c.mapFrame<=c.frame && (i===0?c.time===0:c.time>chapters[i-1].time));
+  assert.ok(fs.existsSync(new URL(`view-${c.number}.webp`,replay)));
+});
 assert.ok(html.includes('assets/wildslam-logo.svg'));
 assert.equal(trajectorySequences.length,7);
 for(const sequence of trajectorySequences){
