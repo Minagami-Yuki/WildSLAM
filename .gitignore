@@ -1,0 +1,12 @@
+node_modules/
+qa/
+backups/
+provenance/
+.local-assets/
+.sites-local/
+.openai/
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

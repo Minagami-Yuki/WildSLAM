@@ -1,0 +1,11 @@
+{
+  "name": "wildslam-project-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node preview.mjs",
+    "test": "node validate.mjs && node test-trajectories.mjs"
+  }
+}

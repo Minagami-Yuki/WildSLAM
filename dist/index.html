@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="WildSLAM grounds 3D foundation priors in online geometry to estimate camera motion, calibration, and static scene structure from uncalibrated dynamic videos.">
+  <meta name="theme-color" content="#16794e">
+  <title>WildSLAM · Grounding 3D Foundation Priors</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wildslam-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script defer src="vendor/lucide.min.js"></script>
+  <script defer src="vendor/chart.umd.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to results</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="WildSLAM home"><img src="assets/wildslam-logo.svg" alt="WildSLAM" width="160" height="61"></a>
+    <nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#method">Method</a><a href="#results">Results</a><a href="#video">Video</a></nav>
+    <a class="header-paper" href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i><span>Paper</span></a>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/hero-street-hd.webp" alt="High-resolution RGB input from a nighttime street video, with moving pedestrians" width="1920" height="1080" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        <p class="eyebrow light">Online monocular SLAM</p>
+        <h1 id="hero-title">WildSLAM</h1>
+        <h2>Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</h2>
+        <p class="hero-description">Camera motion, calibration, and scene geometry.<br>From uncalibrated video. As tracking unfolds.</p>
+        <div class="hero-actions"><a class="button primary" href="#explore"><i data-lucide="scan-eye"></i>Explore the results</a><a class="button ghost" href="#video"><i data-lucide="play"></i>Watch the film</a></div>
+      </div>
+      <div class="hero-bottom container"><span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span><span class="scene-credit">RGB input · YouTube video</span></div>
+    </section>
+
+    <div class="metrics-band"><div class="container metrics">
+      <div><strong>5<span>/6</span></strong><p>Lowest uncalibrated ATE<br>across the main benchmarks</p></div>
+      <div><strong>&gt;60<span>%</span></strong><p>Lower Downtown ATE<br>than the next-best uncalibrated method</p></div>
+      <div><strong>3<span>/3</span></strong><p>Lowest focal error<br>across calibration benchmarks</p></div>
+    </div></div>
+
+    <section class="teaser-band container" aria-labelledby="teaser-title">
+      <p class="eyebrow">Research at a glance</p>
+      <h2 id="teaser-title">From moving video to a static world.</h2>
+      <figure>
+        <button class="zoom-image" data-image="assets/paper-teaser.webp" data-title="WildSLAM manuscript teaser" aria-label="Enlarge WildSLAM manuscript teaser"><img src="assets/paper-teaser.webp" alt="WildSLAM manuscript teaser: input video, dynamic-object removal, preserved static structure, reconstructed camera poses, and six-benchmark tracking comparison" loading="lazy"></button>
+        <figcaption class="figure-caption">Camera trajectories and static scene geometry from dynamic video, alongside uncalibrated tracking results across six benchmarks.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="explore">
+      <div class="section-heading"><div><p class="eyebrow">Tracking &amp; mapping</p><h2>Moving scenes.<br>A consistent world.</h2></div><p>People move. Cameras move. WildSLAM estimates the camera trajectory and preserves static scene structure from a single RGB stream.</p></div>
+      <div class="scene-tabs" role="tablist" aria-label="Reconstruction scenes">
+        <button role="tab" aria-selected="true" data-scene="night"><img src="assets/night-rgb.jpg" alt="" loading="lazy"><span>Urban night<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="city"><img src="assets/city-rgb.jpg" alt="" loading="lazy"><span>Winter street<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="indoor"><img src="assets/indoor-rgb.jpg" alt="" loading="lazy"><span>Indoor motion<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="people"><img src="assets/people-rgb.jpg" alt="" loading="lazy"><span>Dynamic hallway<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="street"><img src="assets/street-rgb.jpg" alt="" loading="lazy"><span>Snowy street<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="avenue"><img src="assets/avenue-rgb.jpg" alt="" loading="lazy"><span>Town square<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="portrait"><img src="assets/portrait-rgb.jpg" alt="" loading="lazy"><span>Rainy night<small>YouTube</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game"><img src="assets/game-rgb.jpg" alt="" loading="lazy"><span>Follow camera<small>OmniWorld-Game</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game-city"><img src="assets/game-city-rgb.jpg" alt="" loading="lazy"><span>Snowfield<small>OmniWorld-Game</small></span></button>
+        <button role="tab" aria-selected="false" data-scene="game-road"><img src="assets/game-road-rgb.jpg" alt="" loading="lazy"><span>Rocky trail<small>OmniWorld-Game</small></span></button>
+      </div>
+      <div class="media-layout">
+        <div class="input-stack">
+          <figure class="media-frame"><video id="rgb-video" muted loop playsinline preload="none" poster="assets/night-rgb.jpg"></video><figcaption id="rgb-caption">RGB input</figcaption></figure>
+          <figure class="media-frame"><video id="cue-video" muted loop playsinline preload="none" poster="assets/night-reliability.jpg"></video><figcaption id="cue-caption">Reliability</figcaption></figure>
+        </div>
+        <div class="output-pane">
+          <div class="output-toolbar"><span id="output-label"><i data-lucide="box"></i>Static reconstruction</span><div class="icon-tools"><button id="open-ply" class="icon-button" title="Open local PLY point cloud" aria-label="Open local PLY point cloud"><i data-lucide="folder-open"></i></button><button id="output-fullscreen" class="icon-button" title="Fullscreen reconstruction" aria-label="Fullscreen reconstruction"><i data-lucide="maximize"></i></button></div></div>
+          <div class="output-surface" id="output-surface"><video id="cloud-video" muted loop playsinline preload="none" poster="assets/night-cloud.jpg"></video><div id="point-viewer" hidden></div><div id="point-loading" role="status" hidden></div><div class="viewer-controls" id="viewer-controls" hidden><button id="reset-cloud" class="icon-button" title="Reset view" aria-label="Reset view"><i data-lucide="rotate-ccw"></i></button><label title="Point size"><i data-lucide="circle-dot"></i><input id="point-size" type="range" min="1" max="6" step="0.5" value="2" aria-label="Point size"></label><button id="close-cloud" class="icon-button" title="Return to reconstruction video" aria-label="Return to reconstruction video"><i data-lucide="x"></i></button></div></div>
+          <input type="file" id="ply-input" accept=".ply" hidden>
+          <div class="media-transport"><button class="icon-button" id="scene-play" aria-label="Pause scene" title="Pause scene"><i data-lucide="pause"></i></button><input id="scene-progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="Scene progress"><span id="scene-status">Rendered reconstruction</span></div>
+        </div>
+      </div>
+      <p class="figure-caption" id="scene-caption">YouTube video. RGB observations, estimated reliability, and a rendered view of the accumulated static point cloud.</p>
+    </section>
+
+    <section class="method-band" id="method"><div class="section container">
+      <div class="section-heading"><div><p class="eyebrow">The idea</p><h2>Calibration is a state.<br>Not just a starting point.</h2></div><p>A foundation model provides the initial camera intrinsics. WildSLAM grounds their refinement in the evolving multi-view geometry, then verifies recovery before updating the persistent state.</p></div>
+      <figure class="method-overview">
+        <button class="zoom-image" data-image="assets/method.webp" data-title="WildSLAM method overview" aria-label="Enlarge WildSLAM method overview"><img src="assets/method.webp" alt="WildSLAM method: recurrent tracking and reliability-weighted base BA, shared-focal coupled optimization, and verified updates to the persistent online state" loading="lazy"></button>
+      </figure>
+    </div></section>
+
+    <section class="section container" id="results">
+      <div class="section-heading"><div><p class="eyebrow">Across six benchmarks</p><h2>One system.<br>Multiple kinds of motion.</h2></div><p>Unknown-intrinsics tracking across indoor, outdoor, dynamic, and static sequences. Five-run averages from the current manuscript.</p></div>
+      <div class="benchmark-layout"><div class="radar-area"><div class="chart-title"><h3>Uncalibrated tracking</h3><span>Relative score</span></div><div class="radar-wrap"><canvas id="radar" role="img" aria-label="Radar comparison of tracking accuracy on six benchmarks. Exact results appear in the table."></canvas></div><div id="method-toggles" class="method-toggles" aria-label="Methods shown in radar"></div></div>
+        <div class="score-area"><div class="score-header"><label for="benchmark">Benchmark</label><select id="benchmark"><option value="0">Bonn</option><option value="1">TUM Dynamic</option><option value="2" selected>DROID-W Downtown</option><option value="3">DyCheck</option><option value="4">7-Scenes</option><option value="5">TUM Static</option></select></div><div class="score-highlight"><span id="score-context">DROID-W Downtown</span><strong id="score-value">0.31<span>m</span></strong><span id="score-summary">Lowest ATE among uncalibrated methods</span></div><div class="table-scroll"><table class="score-table"><thead><tr><th>Method</th><th id="metric-heading">ATE RMSE (m) ↓</th></tr></thead><tbody id="score-rows"></tbody></table></div></div>
+      </div>
+      <details class="data-note"><summary>Metrics &amp; comparison protocol</summary><p>Radar score = best ATE on each benchmark / method ATE. Higher is better. The same per-axis reference is retained when methods are hidden. Missing results and out-of-memory runs have no score and are not drawn as zero-valued measurements. Exact ATE values and units are reported in the table.</p><p>All rows here use unknown intrinsics. WildPose* and DROID-W* use VGGT-Ω intrinsics fixed during tracking. ATE is measured after full-sequence Sim(3) alignment. Unless stated otherwise in the paper, results are averages of five local runs. DyCheck reports unitless ATE ×100.</p></details>
+      <details class="all-results"><summary>Full six-benchmark table<i data-lucide="plus"></i></summary><div class="table-scroll"><table id="full-results"></table></div></details>
+      <div class="tracking-compare">
+        <div class="subsection-heading"><h3>Trajectories in motion</h3><div class="trajectory-filters"><label for="trajectory-sequence">Sequence<select id="trajectory-sequence" aria-label="Trajectory sequence"></select></label><label id="trajectory-method-control" for="comparison-method">Comparison<select id="comparison-method" aria-label="Trajectory comparison method"></select></label></div></div>
+        <div class="tracking-pair">
+          <figure class="media-frame trajectory-input"><video id="trajectory-rgb" muted loop playsinline preload="none" aria-label="RGB input sequence"></video><figcaption>RGB input</figcaption></figure>
+          <figure class="media-frame" id="trajectory-baseline-frame"><video id="trajectory-baseline" muted loop playsinline preload="none" aria-label="Comparison trajectory and ground truth"></video><figcaption id="trajectory-caption">Comparison</figcaption></figure>
+          <figure class="media-frame ours-frame"><video id="trajectory-ours" muted loop playsinline preload="none" aria-label="WildSLAM trajectory and ground truth"></video><figcaption>WildSLAM</figcaption></figure>
+        </div>
+        <div class="compare-transport"><button class="icon-button" id="trajectory-play" title="Pause trajectories" aria-label="Pause trajectories"><i data-lucide="pause"></i></button><input id="trajectory-progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="Trajectory playback progress"><output id="trajectory-clock">00 / 20 s</output><span id="trajectory-context">Final trajectories</span></div>
+        <p class="figure-caption">RGB input alongside final optimized trajectories, revealed on a shared timeline. Ground truth is shown in gray.</p>
+        <details class="data-note trajectory-note"><summary>Trajectory comparison protocol</summary><p>Each method is aligned to the same ground truth with one full-sequence Sim(3) transform. Panels share a fixed view and axis limits within each sequence. These visualizations show individual runs, not the five-run averages in the quantitative table. They reveal final optimized trajectories rather than replaying causal online estimates.</p><p>WildPose* and DROID-W* use VGGT-Ω intrinsics fixed during tracking. Only exported, protocol-verified comparisons are listed. Heads and Floor currently show WildSLAM with ground truth.</p><p id="trajectory-sequence-note" hidden></p></details>
+      </div>
+    </section>
+
+    <section class="calibration-band" id="calibration"><div class="section container"><div class="section-heading"><div><p class="eyebrow">Calibration in action</p><h2>Better calibration.<br>Grounded in geometry.</h2></div><p>Shared-focal refinement improves the initial intrinsic estimates through the evolving multi-view geometry, without requiring externally supplied calibration.</p></div><div class="calibration-layout"><div><div class="small-tabs" role="tablist" aria-label="Focal estimation datasets"><button role="tab" aria-selected="true" data-focal="0">Bonn</button><button role="tab" aria-selected="false" data-focal="1">TUM Dynamic</button><button role="tab" aria-selected="false" data-focal="2">DROID-W Downtown</button></div><div class="chart-title"><h3>Mean relative focal error</h3><span>% ↓</span></div><div id="focal-bars" class="focal-bars"></div><p class="figure-caption">VGGT-Ω and DroidCalib (12 frames) use the same initialization frames. Full-sequence DroidCalib processes the complete sequence online.</p></div></div></div></section>
+
+    <section class="section container" id="depth"><div class="section-heading"><div><p class="eyebrow">Beyond tracking</p><h2>Geometry that supports<br>video-depth estimation.</h2></div><p>WildSLAM poses support downstream video-depth optimization without supplied calibration. Static maps are reconstructed separately from native SLAM outputs.</p></div><div class="depth-layout"><button class="zoom-image" data-image="assets/depth_2frame.webp" data-title="Depth estimation comparison on Bonn"><img src="assets/depth_2frame.webp" loading="lazy" alt="Depth comparison on Bonn from the WildSLAM manuscript"></button><div class="depth-summary"><p class="eyebrow">Bonn Dynamic · Unknown intrinsics</p><div><strong>0.12</strong><span>Absolute relative error ↓</span></div><div><strong>0.22</strong><span>Log-RMSE ↓</span></div><div><strong>96.3<span>%</span></strong><span>Threshold accuracy δ₁.₂₅ ↑</span></div><p>Downstream MegaSaM depth optimization using WildSLAM-estimated poses, following the WildPose evaluation protocol.</p></div></div><details class="paper-figure"><summary>Static reconstruction comparison<i data-lucide="plus"></i></summary><button class="zoom-image" data-image="assets/reconstruction_youtube.webp" data-title="Static reconstruction comparison on YouTube videos"><img src="assets/reconstruction_youtube.webp" loading="lazy" alt="Matched-view static point-cloud comparisons from the manuscript"></button></details></section>
+
+    <section class="film-band" id="video"><div class="section container"><div class="film-heading"><div><p class="eyebrow light">The complete story</p><h2>WildSLAM in motion.</h2></div><p>Motivation, method, and visual results.</p></div><video class="full-film" controls playsinline preload="none" poster="assets/presentation.jpg"><source src="assets/presentation.mp4" type="video/mp4"></video></div></section>
+    <section class="resources container"><div><h2>Explore the research.</h2><p>WildSLAM: Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</p></div><div class="resource-links"><a href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i>Manuscript</a><a href="assets/supplementary.pdf" target="_blank" rel="noopener"><i data-lucide="files"></i>Supplementary material</a><a href="assets/presentation.mp4" download><i data-lucide="download"></i>Video</a><span class="unavailable"><i data-lucide="code-2"></i>Code · forthcoming</span></div></section>
+  </main>
+  <footer class="container"><a class="brand" href="#top" aria-label="WildSLAM home"><img src="assets/wildslam-logo.svg" alt="WildSLAM" width="160" height="61" loading="lazy"></a><p>Research preview · Anonymous manuscript</p><a href="#top">Back to top</a></footer>
+  <dialog id="image-dialog"><div class="dialog-header"><h3 id="dialog-title"></h3><button class="icon-button" id="close-dialog" title="Close image" aria-label="Close image"><i data-lucide="x"></i></button></div><img id="dialog-image" alt=""></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
