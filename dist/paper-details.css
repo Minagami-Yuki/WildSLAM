@@ -1,0 +1,48 @@
+.site-header .header-lockup{width:216px;height:auto;line-height:0}
+.header-lockup>svg{display:block;width:100%;height:auto}
+.authors,.affiliations{list-style:none;padding:0}
+.authors{display:flex;flex-wrap:wrap;gap:6px 0;max-width:610px;margin:22px 0 0;line-height:1.6;color:#fff;font-size:17px}
+.authors li{white-space:nowrap}
+.authors li:not(:last-child)::after{content:"·";padding:0 8px;color:#c7d5cd}
+.authors a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b1d8c7}
+.authors a:hover,.authors a:focus-visible{color:#cef5db}
+.affiliation-band{border-bottom:1px solid var(--line)}
+.affiliations{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-block:0;padding-block:19px}
+.affiliations a{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550}
+.affiliations img{object-fit:contain;width:24px;height:24px}
+.affiliations a:hover{color:var(--green)}
+.affiliations abbr{text-decoration:none}
+#method .section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.method-enlarge{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.method-map{position:relative;isolation:isolate;background:#fff;line-height:0}
+.method-map>img{width:100%;height:auto}
+#method-flow,#method-hotspots{position:absolute;inset:0;width:100%;height:100%}
+#method-flow{pointer-events:none;color:#006c80;overflow:visible}
+#flow-paths path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flow-line{stroke:currentColor;stroke-width:9}
+.flow-pulse{stroke:#c1ffef;stroke-width:4;stroke-dasharray:10 25;animation:flow-travel 1.15s linear infinite}
+@keyframes flow-travel{to{stroke-dashoffset:-70}}
+#method-hotspots{pointer-events:none}
+#method-hotspots button{pointer-events:auto;position:absolute;border:2px solid transparent;border-radius:5px;padding:0;cursor:pointer;background:transparent}
+#method-hotspots button[aria-pressed=true]{border-color:#006c80;box-shadow:inset 0 0 0 1px #fff;background:#4ccbde0a}
+#method-hotspots button:focus-visible{outline-offset:2px;outline-color:#00566a}
+.method-readout{display:grid;grid-template-columns:minmax(200px,1fr) 2.6fr;align-items:start;gap:26px;padding-block:20px;border-block:1px solid var(--line);min-height:140px}
+.method-readout label,.method-readout dt{font-size:12px;font-weight:650;color:var(--green);line-height:1.5}
+.method-readout label{display:block;margin-bottom:5px}
+.method-readout select{width:100%;font-size:14px}
+.method-readout p{font-size:16px;line-height:1.45}
+.method-readout dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0 0}
+.method-readout dd{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.calib-detail{margin-top:10px;border-bottom:1px solid var(--line)}
+.calib-detail>p{font-size:14px;margin-bottom:12px}
+.calib-detail table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.calib-detail :is(td,th){padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.calib-detail :is(td,th):first-child{text-align:left}
+.calib-detail tbody th{font-weight:450}
+.calib-detail tbody tr:last-child{color:var(--green);background:#eef6f0}
+.calib-detail summary{display:flex;justify-content:space-between;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.site-header .header-lockup{width:165px}.affiliations{justify-content:center}.method-readout{grid-template-columns:1fr 2fr;gap:16px}}
+@media(max-width:600px){.site-header .header-lockup{width:136px}.site-header{padding-inline:12px}.site-header nav{gap:10px}.authors{font-size:15px;max-width:360px}.hero-content{padding-bottom:44px}.affiliations{justify-content:flex-start;gap:12px 20px}.affiliations a{font-size:13px}.affiliations img{width:19px;height:19px}.method-readout{display:block}.method-readout p{margin-top:12px}.method-readout dl{gap:10px}.method-map{margin-inline:-10px}#method-hotspots button{border-width:1px}.calib-detail table{font-size:13px}}
+@media(max-width:360px){.site-header .header-lockup{width:108px}.site-header nav{gap:7px}}
+@media(prefers-reduced-motion:reduce){.flow-pulse{animation:none}}

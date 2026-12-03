@@ -1,6 +1,7 @@
 import {benchmarks,methods,focalMethods,scenes} from './data.js';
 import {trajectorySequences} from './trajectory-data.js';
 import {TrajectoryPlayer} from './trajectory-player.js';
+import {mountPaperDetails} from './paper-details.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -137,6 +138,7 @@ $('#benchmark').addEventListener('change',updateScores);updateScores();
 $('#full-results').innerHTML=`<thead><tr><th>Method</th>${benchmarks.map(b=>`<th>${b.name}<br>(${b.unit}) ↓</th>`).join('')}</tr></thead><tbody>${methods.map(m=>`<tr class="${m.name==='WildSLAM'?'ours':''}"><td>${m.name}</td>${m.values.map((v,i)=>`<td>${v===best[i]?`<strong>${displayValue(v)}</strong>`:displayValue(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 
 const trajectoryGroup=new TrajectoryPlayer(trajectorySequences);
+mountPaperDetails();
 function setFocal(index) {
   $$('[data-focal]').forEach(b=>b.setAttribute('aria-selected',Number(b.dataset.focal)===index));
   const maximum=Math.max(...focalMethods.map(m=>m.values[index]));

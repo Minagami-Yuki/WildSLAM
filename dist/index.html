@@ -8,6 +8,7 @@
   <title>WildSLAM · Grounding 3D Foundation Priors</title>
   <link rel="icon" type="image/svg+xml" href="assets/wildslam-mark.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="paper-details.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
   <script defer src="vendor/lucide.min.js"></script>
   <script defer src="vendor/chart.umd.js"></script>
@@ -16,7 +17,7 @@
 <body>
   <a class="skip-link" href="#explore">Skip to results</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="WildSLAM home"><img src="assets/wildslam-logo.svg" alt="WildSLAM" width="160" height="61"></a>
+    <a class="brand header-lockup" href="#top" aria-label="WildSLAM home"><svg viewBox="0 0 258 61" aria-hidden="true"><svg x="0" y="6" width="45" height="43" viewBox="22 292 567 527"><image href="assets/wildslam-logo-original.png" width="1448" height="1086"/></svg><svg x="48" width="210" height="65" viewBox="590 463 843 252"><image href="assets/wildslam-logo-original.png" width="1448" height="1086"/></svg></svg></a>
     <nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#method">Method</a><a href="#results">Results</a><a href="#video">Video</a></nav>
     <a class="header-paper" href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i><span>Paper</span></a>
   </header>
@@ -28,12 +29,19 @@
         <p class="eyebrow light">Online monocular SLAM</p>
         <h1 id="hero-title">WildSLAM</h1>
         <h2>Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</h2>
-        <p class="hero-description">Camera motion, calibration, and scene geometry.<br>From uncalibrated video. As tracking unfolds.</p>
+        <ul class="authors" aria-label="Authors"><li>Fan Zhu</li><li>Zhisong Xu</li><li>Zhenjun Zhao</li><li>Ziyu Chen</li><li><a href="https://scholar.google.com/citations?user=j_sMzokAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Javier Civera on Google Scholar">Javier Civera</a></li><li><a href="https://scholar.google.com/citations?user=gn780jcAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Takayuki Okatani on Google Scholar">Takayuki Okatani</a></li></ul>
         <div class="hero-actions"><a class="button primary" href="#explore"><i data-lucide="scan-eye"></i>Explore the results</a><a class="button ghost" href="#video"><i data-lucide="play"></i>Watch the film</a></div>
       </div>
       <div class="hero-bottom container"><span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span><span class="scene-credit">RGB input · YouTube video</span></div>
     </section>
 
+    <div class="affiliation-band"><ul class="container affiliations" aria-label="Author institutions">
+      <li><a href="https://www.tohoku.ac.jp/en/"><img src="assets/institutions/tohoku.png" alt="">Tohoku University</a></li>
+      <li><a href="https://www.u-tokyo.ac.jp/en/"><img src="assets/institutions/utokyo.png" alt="">The University of Tokyo</a></li>
+      <li><a href="https://www.unizar.es/"><img src="assets/institutions/unizar.ico" alt="">Universidad de Zaragoza</a></li>
+      <li><a href="https://en.ustc.edu.cn/" aria-label="University of Science and Technology of China"><img src="assets/institutions/ustc.ico" alt=""><abbr title="University of Science and Technology of China">USTC</abbr></a></li>
+      <li><a href="https://www.riken.jp/en/"><img src="assets/institutions/riken.png" alt="">RIKEN</a></li>
+    </ul></div>
     <div class="metrics-band"><div class="container metrics">
       <div><strong>5<span>/6</span></strong><p>Lowest uncalibrated ATE<br>across the main benchmarks</p></div>
       <div><strong>&gt;60<span>%</span></strong><p>Lower Downtown ATE<br>than the next-best uncalibrated method</p></div>
@@ -79,9 +87,13 @@
     </section>
 
     <section class="method-band" id="method"><div class="section container">
-      <div class="section-heading"><div><p class="eyebrow">The idea</p><h2>Calibration is a state.<br>Not just a starting point.</h2></div><p>A foundation model provides the initial camera intrinsics. WildSLAM grounds their refinement in the evolving multi-view geometry, then verifies recovery before updating the persistent state.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Method</p><h2>Calibration inside the tracker.</h2></div><button class="method-enlarge icon-button" data-image="assets/method.webp" data-title="WildSLAM method overview" title="Open original figure" aria-label="Open original method figure"><i data-lucide="expand"></i></button></div>
       <figure class="method-overview">
-        <button class="zoom-image" data-image="assets/method.webp" data-title="WildSLAM method overview" aria-label="Enlarge WildSLAM method overview"><img src="assets/method.webp" alt="WildSLAM method: recurrent tracking and reliability-weighted base BA, shared-focal coupled optimization, and verified updates to the persistent online state" loading="lazy"></button>
+        <div class="method-map"><img src="assets/method.webp" width="2400" height="819" loading="lazy" alt="WildSLAM pipeline from video and keyframes, through reliability-weighted and shared-focal bundle adjustment, to verified poses, intrinsics and a static point cloud."><svg id="method-flow" viewBox="0 0 2400 819" aria-hidden="true"><defs><marker id="flow-tip" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L12 6L0 12Z" fill="currentColor"/></marker></defs><g id="flow-paths"></g></svg><div id="method-hotspots"></div></div>
+        <figcaption class="method-readout">
+          <div><label for="method-stage">Pipeline module</label><select id="method-stage"></select></div>
+          <div><p id="method-description"></p><dl><div><dt>Input</dt><dd id="method-in"></dd></div><div><dt>Output</dt><dd id="method-out"></dd></div></dl></div>
+        </figcaption>
       </figure>
     </div></section>
 
@@ -105,14 +117,23 @@
       </div>
     </section>
 
-    <section class="calibration-band" id="calibration"><div class="section container"><div class="section-heading"><div><p class="eyebrow">Calibration in action</p><h2>Better calibration.<br>Grounded in geometry.</h2></div><p>Shared-focal refinement improves the initial intrinsic estimates through the evolving multi-view geometry, without requiring externally supplied calibration.</p></div><div class="calibration-layout"><div><div class="small-tabs" role="tablist" aria-label="Focal estimation datasets"><button role="tab" aria-selected="true" data-focal="0">Bonn</button><button role="tab" aria-selected="false" data-focal="1">TUM Dynamic</button><button role="tab" aria-selected="false" data-focal="2">DROID-W Downtown</button></div><div class="chart-title"><h3>Mean relative focal error</h3><span>% ↓</span></div><div id="focal-bars" class="focal-bars"></div><p class="figure-caption">VGGT-Ω and DroidCalib (12 frames) use the same initialization frames. Full-sequence DroidCalib processes the complete sequence online.</p></div></div></div></section>
+    <section class="calibration-band" id="calibration"><div class="section container">
+      <div class="section-heading"><div><p class="eyebrow">Calibration in action</p><h2>How close is the estimated focal length?</h2></div><p>After online refinement, mean focal error falls below the 12-frame initialization on all three benchmarks.</p></div>
+      <div class="calibration-layout">
+        <div class="small-tabs" role="tablist" aria-label="Focal estimation datasets"><button role="tab" aria-selected="true" data-focal="0">Bonn</button><button role="tab" aria-selected="false" data-focal="1">TUM Dynamic</button><button role="tab" aria-selected="false" data-focal="2">DROID-W Downtown</button></div>
+        <div class="chart-title"><h3>Mean relative focal error</h3><span>% ↓</span></div><div id="focal-bars" class="focal-bars"></div>
+        <p class="figure-caption">For each estimate we take the larger relative error of the two focal components, then average equally across sequences. AnyCalib evaluates the same 12 frames individually or uses their median intrinsics. Full-sequence DroidCalib processes the video online.</p>
+        <details class="calib-detail"><summary>TUM Dynamic: all eight sequences<i data-lucide="plus"></i></summary><div class="table-scroll" id="calib-sequences"></div><p class="figure-caption">Relative focal error (%). The final row reports the mean and sample standard deviation across sequences.</p></details>
+        <details class="calib-detail"><summary>What happens if focal refinement stops early?<i data-lucide="plus"></i></summary><p>Freezing the focal length after 80 keyframe insertions improves on fixed initialization. Continuing refinement lowers both focal error and trajectory error on Bonn and Downtown.</p><div class="table-scroll" id="calib-freeze"></div></details>
+      </div>
+    </div></section>
 
     <section class="section container" id="depth"><div class="section-heading"><div><p class="eyebrow">Beyond tracking</p><h2>Geometry that supports<br>video-depth estimation.</h2></div><p>WildSLAM poses support downstream video-depth optimization without supplied calibration. Static maps are reconstructed separately from native SLAM outputs.</p></div><div class="depth-layout"><button class="zoom-image" data-image="assets/depth_2frame.webp" data-title="Depth estimation comparison on Bonn"><img src="assets/depth_2frame.webp" loading="lazy" alt="Depth comparison on Bonn from the WildSLAM manuscript"></button><div class="depth-summary"><p class="eyebrow">Bonn Dynamic · Unknown intrinsics</p><div><strong>0.12</strong><span>Absolute relative error ↓</span></div><div><strong>0.22</strong><span>Log-RMSE ↓</span></div><div><strong>96.3<span>%</span></strong><span>Threshold accuracy δ₁.₂₅ ↑</span></div><p>Downstream MegaSaM depth optimization using WildSLAM-estimated poses, following the WildPose evaluation protocol.</p></div></div><details class="paper-figure"><summary>Static reconstruction comparison<i data-lucide="plus"></i></summary><button class="zoom-image" data-image="assets/reconstruction_youtube.webp" data-title="Static reconstruction comparison on YouTube videos"><img src="assets/reconstruction_youtube.webp" loading="lazy" alt="Matched-view static point-cloud comparisons from the manuscript"></button></details></section>
 
     <section class="film-band" id="video"><div class="section container"><div class="film-heading"><div><p class="eyebrow light">The complete story</p><h2>WildSLAM in motion.</h2></div><p>Motivation, method, and visual results.</p></div><video class="full-film" controls playsinline preload="none" poster="assets/presentation.jpg"><source src="assets/presentation.mp4" type="video/mp4"></video></div></section>
     <section class="resources container"><div><h2>Explore the research.</h2><p>WildSLAM: Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</p></div><div class="resource-links"><a href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i>Manuscript</a><a href="assets/supplementary.pdf" target="_blank" rel="noopener"><i data-lucide="files"></i>Supplementary material</a><a href="assets/presentation.mp4" download><i data-lucide="download"></i>Video</a><span class="unavailable"><i data-lucide="code-2"></i>Code · forthcoming</span></div></section>
   </main>
-  <footer class="container"><a class="brand" href="#top" aria-label="WildSLAM home"><img src="assets/wildslam-logo.svg" alt="WildSLAM" width="160" height="61" loading="lazy"></a><p>Research preview · Anonymous manuscript</p><a href="#top">Back to top</a></footer>
+  <footer class="container"><a class="brand" href="#top" aria-label="WildSLAM home"><img src="assets/wildslam-logo.svg" alt="WildSLAM" width="160" height="61" loading="lazy"></a><a href="#top">Back to top</a></footer>
   <dialog id="image-dialog"><div class="dialog-header"><h3 id="dialog-title"></h3><button class="icon-button" id="close-dialog" title="Close image" aria-label="Close image"><i data-lucide="x"></i></button></div><img id="dialog-image" alt=""></dialog>
   <div id="toast" role="status"></div>
 </body>

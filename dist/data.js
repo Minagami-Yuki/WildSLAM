@@ -20,6 +20,8 @@ export const methods = [
   {name:'MASt3R-SLAM',color:'#aa8061',values:[7.64,9.21,2.46,null,6.59,6.06],selected:false},
 ];
 export const focalMethods = [
+  {name:'AnyCalib · single frame',values:[9.90,10.92,12.76]},
+  {name:'AnyCalib · 12-frame median',values:[8.97,11.17,12.76]},
   {name:'VGGT-Ω initialization',values:[4.36,1.59,6.50]},
   {name:'DroidCalib · 12 frames',values:[5.10,4.31,21.13]},
   {name:'DroidCalib · full sequence',values:[2.58,1.71,9.99]},
