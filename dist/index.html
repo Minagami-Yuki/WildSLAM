@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/wildslam-mark.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="paper-details.css">
+  <link rel="stylesheet" href="hero-demo.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
   <script defer src="vendor/lucide.min.js"></script>
   <script defer src="vendor/chart.umd.js"></script>
@@ -22,13 +23,12 @@
     <a class="header-paper" href="assets/paper.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i><span>Paper</span></a>
   </header>
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/hero-street-hd.webp" alt="High-resolution RGB input from a nighttime street video, with moving pedestrians" width="1920" height="1080" fetchpriority="high">
-      <div class="hero-shade"></div>
+    <section class="hero hero-overview" aria-labelledby="hero-title">
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content container">
         <p class="eyebrow light">Online monocular SLAM</p>
         <h1 id="hero-title">WildSLAM</h1>
-        <h2>Toward SLAM in the Wild<br>by Grounding 3D Foundation Priors</h2>
+        <h2>Toward SLAM in the Wild <br>by Grounding 3D Foundation Priors</h2>
         <ul class="authors" aria-label="Authors"><li>Fan Zhu</li><li>Zhisong Xu</li><li><a href="https://scholar.google.com/citations?user=f5AEO48AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Zhenjun Zhao on Google Scholar">Zhenjun Zhao</a></li><li>Ziyu Chen</li><li><a href="https://scholar.google.com/citations?user=j_sMzokAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Javier Civera on Google Scholar">Javier Civera</a></li><li><a href="https://scholar.google.com/citations?user=gn780jcAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Takayuki Okatani on Google Scholar">Takayuki Okatani</a></li></ul>
         <ul class="affiliations" aria-label="Author institutions">
       <li><a href="https://www.tohoku.ac.jp/en/"><img src="assets/institutions/tohoku.png" alt="">Tohoku University</a></li>
@@ -39,28 +39,24 @@
         </ul>
         <div class="hero-actions"><a class="button primary" href="#explore"><i data-lucide="scan-eye"></i>Explore the results</a><a class="button ghost" href="#video"><i data-lucide="play"></i>Watch the film</a></div>
       </div>
-      <div class="hero-bottom container"><span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span><span class="scene-credit">RGB input · YouTube video</span></div>
+      <div class="hero-film" id="hero-film">
+        <img class="hero-poster" src="assets/hero-cyberpunk-poster.webp" alt="WildSLAM static map of a Cyberpunk 2077 street, with RGB input and six corresponding keyframe point-cloud views" width="1920" height="1080" fetchpriority="high">
+        <video id="hero-demo" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Incremental static reconstruction with synchronized RGB input and six keyframe views" data-src="assets/hero-cyberpunk-overview.mp4"></video>
+      </div>
+      <div class="hero-bottom container">
+        <span>RGB-only input <b>·</b> Unknown intrinsics <b>·</b> Dynamic scenes</span>
+        <div class="hero-demo-tools">
+          <span class="scene-credit">OmniWorld-Game · Cyberpunk 2077</span>
+          <button id="hero-toggle" type="button" aria-controls="hero-demo" aria-label="Play reconstruction" title="Play reconstruction"><i data-lucide="play" class="hero-play"></i><i data-lucide="pause" class="hero-pause"></i></button>
+          <button id="hero-fullscreen" type="button" class="icon-button" aria-label="Fullscreen reconstruction" title="Fullscreen reconstruction"><i data-lucide="maximize"></i></button>
+        </div>
+      </div>
     </section>
     <div class="metrics-band"><div class="container metrics">
       <div><strong>5<span>/6</span></strong><p>Lowest uncalibrated ATE<br>across the main benchmarks</p></div>
       <div><strong>&gt;60<span>%</span></strong><p>Lower Downtown ATE<br>than the next-best uncalibrated method</p></div>
       <div><strong>3<span>/3</span></strong><p>Lowest focal error<br>across calibration benchmarks</p></div>
     </div></div>
-
-    <section class="teaser-band container" id="teaser" aria-labelledby="teaser-title">
-      <p class="eyebrow">Research at a glance</p>
-      <div class="teaser-heading"><h2 id="teaser-title">From moving video to a static world.</h2><div>
-        <button type="button" class="icon-button" data-image="assets/paper-teaser.webp" data-title="WildSLAM manuscript teaser" title="Original paper figure" aria-label="Open original paper figure"><i data-lucide="image"></i></button>
-        <a class="icon-button" href="assets/teaser-replay/mapping-replay.mp4" download="WildSLAM-mapping-replay.mp4" title="Download mapping replay" aria-label="Download mapping replay"><i data-lucide="download"></i></a>
-      </div></div>
-      <figure class="teaser-replay">
-        <video id="teaser-film" controls playsinline preload="none" poster="assets/teaser-replay/poster.webp" width="1440" height="884" aria-label="RGB inputs, third-person map growth and corresponding keyframe point-cloud projections">
-          <source src="assets/teaser-replay/mapping-replay.mp4" type="video/mp4">
-        </video>
-        <div class="teaser-nav" id="teaser-nav" aria-label="Paper keyframes" role="group" hidden></div>
-        <figcaption class="figure-caption">OmniWorld-Game · Starting at view 1, the replay pauses at views 2–6. The growing map shows the latest available render; the paper viewpoint locates each keyframe on the final map.</figcaption>
-      </figure>
-    </section>
 
     <section class="section container" id="explore">
       <div class="section-heading"><div><p class="eyebrow">Tracking &amp; mapping</p><h2>Moving scenes.<br>A consistent world.</h2></div><p>People move. Cameras move. WildSLAM estimates the camera trajectory and preserves static scene structure from a single RGB stream.</p></div>

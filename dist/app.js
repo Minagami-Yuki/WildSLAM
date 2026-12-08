@@ -2,9 +2,9 @@ import {benchmarks,methods,focalMethods,scenes} from './data.js';
 import {trajectorySequences} from './trajectory-data.js';
 import {TrajectoryPlayer} from './trajectory-player.js';
 import {mountPaperDetails} from './paper-details.js';
-import {mountTeaserReplay} from './teaser-replay.js';
+import {mountHeroDemo} from './hero-demo.js';
 
-mountTeaserReplay();
+mountHeroDemo();
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];

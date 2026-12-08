@@ -1,0 +1,50 @@
+.hero.hero-overview { background: white; }
+.hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  background: white;
+}
+.hero-poster, #hero-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#hero-demo { opacity: 0; }
+#hero-demo.is-ready { opacity: 1; }
+.hero-film:fullscreen {
+  width: 100%;
+  height: 100%;
+  z-index: auto;
+  background: white;
+}
+.hero-demo-tools { display: flex; align-items: center; gap: 9px; }
+.hero-demo-tools .scene-credit {
+  padding: 5px 8px;
+  color: white;
+  background: rgb(12 20 18 / 68%);
+  border-radius: 3px;
+  font-size: 11px;
+}
+#hero-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: white;
+  background: rgb(12 20 18 / 68%);
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+#hero-toggle:hover, #hero-fullscreen:hover { background: #183b2e; }
+#hero-toggle svg { width: 15px; height: 15px; }
+#hero-toggle .hero-pause, #hero-toggle.is-playing .hero-play { display: none; }
+#hero-toggle.is-playing .hero-pause { display: block; }
+#hero-fullscreen { color: white; background: rgb(12 20 18 / 68%); }
+#hero-toggle:focus-visible, #hero-fullscreen:focus-visible { outline: 2px solid white; outline-offset: 3px; }
