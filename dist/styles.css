@@ -11,7 +11,12 @@
 @media(max-width:480px){.hero{height:calc(100svh - 180px)}.radar-wrap{margin-inline:0}.focal-row{grid-template-columns:138px 1fr 46px;font-size:12px}.small-tabs button{font-size:12px}.method-toggles label{font-size:12px}.pipeline-node b{font-size:13px}.pipeline-node small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
-.scene-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.abstract-band{border-bottom:1px solid var(--line)}
+.abstract-inner{max-width:880px;padding-block:44px 52px}
+.abstract-inner h2{font-size:30px;margin-bottom:12px}
+.abstract-text{font-size:16px;line-height:1.65;text-align:justify}
+@media(max-width:800px){.abstract-inner{padding-block:32px 36px}.abstract-text{text-align:start}}
+.scene-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .scene-tabs button{padding:7px;gap:9px;min-height:72px}
 .scene-tabs img{width:60px;height:48px;aspect-ratio:auto;flex:none}
 .scene-tabs span{font-size:14px;line-height:1.35;min-width:0}
@@ -20,8 +25,8 @@
 .method-overview img{display:block}
 .calibration-layout{display:block;max-width:900px;margin-inline:auto}
 .calibration-layout .small-tabs{margin-bottom:28px}
-@media(max-width:1100px){.scene-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.scene-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scene-tabs button{gap:7px;min-height:70px}.scene-tabs img{width:44px;height:44px}.scene-tabs span{font-size:14px}.scene-tabs small{font-size:11px;overflow-wrap:anywhere}}
+@media(max-width:850px){.scene-tabs{grid-template-columns:repeat(4,minmax(168px,1fr));overflow-x:auto;padding:3px 3px 8px}}
+@media(max-width:640px){.scene-tabs{gap:8px}.scene-tabs button{gap:7px;min-height:70px}.scene-tabs img{width:44px;height:44px}.scene-tabs span{font-size:14px}.scene-tabs small{font-size:11px;overflow-wrap:anywhere}}
 
 .brand{display:block;flex:none;width:160px;height:61px}
 .brand img{width:100%;height:100%;object-fit:contain}

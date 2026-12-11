@@ -10,8 +10,8 @@ export const benchmarks = [
 ];
 export const methods = [
   {name:'WildSLAM',color:'#16794e',values:[2.21,1.54,0.31,1.61,4.60,3.50],selected:true},
-  {name:'DROID-W*',color:'#577fa7',values:[2.61,1.88,0.81,1.63,5.35,7.18],selected:true},
-  {name:'WildPose*',color:'#bf7f58',values:[2.47,1.57,1.67,1.97,4.98,6.18],selected:true},
+  {name:'DROID-W',color:'#577fa7',values:[2.61,1.88,0.81,1.63,5.35,7.18],selected:true},
+  {name:'WildPose',color:'#bf7f58',values:[2.47,1.57,1.67,1.97,4.98,6.18],selected:true},
   {name:'VGGT-SLAM 2.0',color:'#b8a051',values:[3.97,1.66,2.25,6.26,6.75,4.14],selected:true},
   {name:'MegaSaM',color:'#8c7296',values:[3.03,2.04,'OOM',1.65,5.67,5.55],selected:true},
   {name:'Pi3MOS-SLAM',color:'#bd929a',values:[8.10,8.99,4.85,21.67,7.42,22.78],selected:false},
@@ -31,12 +31,10 @@ export const focalMethods = [
 export const scenes = {
   night:{cue:'night-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. RGB observations, estimated reliability, and a rendered view of the accumulated static point cloud.'},
   city:{cue:'city-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. Camera motion, independently moving objects, and the estimated static scene structure.'},
-  indoor:{cue:'indoor-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. Indoor motion and changing viewpoints with reliability-guided static reconstruction.'},
   people:{cue:'people-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. Moving people, estimated reliability, and the accumulated static scene.'},
   street:{cue:'street-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. Street observations and reliability-guided static reconstruction.'},
   avenue:{cue:'avenue-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. A moving viewpoint, estimated reliability, and reconstructed scene geometry.'},
   portrait:{cue:'portrait-reliability',cueLabel:'Reliability',rgbLabel:'RGB input',caption:'YouTube video. A rainy night street with pedestrian motion, estimated reliability, and static point-cloud reconstruction.'},
   game:{cue:'game-trajectory',cueLabel:'Estimated trajectory',rgbLabel:'RGB + dynamic mask',caption:'OmniWorld-Game. A third-person follow camera, the estimated dynamic mask, camera trajectory, and static point-cloud reconstruction.'},
   'game-city':{cue:'game-city-trajectory',cueLabel:'Estimated trajectory',rgbLabel:'RGB + dynamic mask',caption:'OmniWorld-Game. Third-person camera motion with dynamic-mask, trajectory, and static-reconstruction visualizations.'},
-  'game-road':{cue:'game-road-trajectory',cueLabel:'Estimated trajectory',rgbLabel:'RGB + dynamic mask',caption:'OmniWorld-Game. A further third-person sequence with dynamic-mask, trajectory, and static-reconstruction visualizations.'},
 };

@@ -44,7 +44,7 @@ player.selectSequence(trajectorySequences.find(s=>s.sequence==='heads/seq-01').i
 assert.equal(player.activeVideos.length,2);
 assert.equal(player.baseline.src,null);
 assert.ok(player.baselineFigure.hidden&&player.methodControl.hidden);
-assert.match(player.note.textContent,/nominal/);
+assert.equal(player.methodSelect.options?.length || player.sequence.methods.length,0);
 ready();
 player.selectSequence(trajectorySequences.find(s=>s.sequence==='46c3d62be7f0').id);
 assert.equal(player.activeVideos.length,3);

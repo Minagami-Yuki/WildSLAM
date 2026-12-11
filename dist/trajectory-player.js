@@ -8,7 +8,7 @@ export class TrajectoryPlayer {
     this.methodControl=$('#trajectory-method-control');this.baselineFigure=$('#trajectory-baseline-frame');
     this.root=$('.tracking-pair');this.button=$('#trajectory-play');this.slider=$('#trajectory-progress');
     this.caption=$('#trajectory-caption');this.context=$('#trajectory-context');
-    this.clock=$('#trajectory-clock');this.note=$('#trajectory-sequence-note');
+    this.clock=$('#trajectory-clock');
     this.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.visible=false;this.seeking=false;this.pendingSeek=new Map();this.lastAction=null;
     this.sequenceSelect.replaceChildren(...sequences.map(s=>new Option(s.label,s.id)));
@@ -69,10 +69,6 @@ export class TrajectoryPlayer {
     this.setMedia(this.baseline,method?s.media[method.id]:null);
     if(method){this.methodSelect.value=method.id;this.caption.textContent=method.name;}
     this.context.textContent='Final trajectories';
-    this.note.textContent=s.nominalTime
-      ? 'Heads uses matched frame indices with nominal 30 Hz timing, not a measured capture clock.'
-      : s.units==='m' ? '' : 'OmniWorld-Game retains the original ground-truth coordinate units.';
-    this.note.hidden=!this.note.textContent;
     if(this.visible)this.ensureLoaded();this.apply();
   }
   selectMethod(id) {

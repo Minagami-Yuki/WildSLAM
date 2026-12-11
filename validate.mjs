@@ -8,7 +8,9 @@ const root=new URL('./dist/',import.meta.url);
 const html=fs.readFileSync(new URL('index.html',root),'utf8');
 const refs=[...html.matchAll(/(?:src|href|poster|data-image|data-lazy-src)="([^"#]+)"/g)].map(m=>m[1]).filter(s=>!s.includes(':'));
 for(const ref of refs)assert.ok(fs.existsSync(new URL(ref,root)),`Missing asset: ${ref}`);
-assert.equal(Object.keys(scenes).length,10);
+const sceneOrder = [...html.matchAll(/data-scene="([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual(sceneOrder, ['street','avenue','city','portrait','night','people','game','game-city']);
+assert.deepEqual(Object.keys(scenes).sort(), [...sceneOrder].sort());
 for(const [name,scene] of Object.entries(scenes)) {
   assert.ok(html.includes(`data-scene="${name}"`),`Missing scene selector: ${name}`);
   for(const asset of [`${name}-rgb`,`${name}-cloud`,scene.cue]) {

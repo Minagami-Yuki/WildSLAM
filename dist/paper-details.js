@@ -12,7 +12,7 @@ const paths = {
 const stages = [
   ['Recurrent frontend',[397,57,246,136],['frames','feedback','graph'],'Dense correspondences link observations across frames; a motion filter selects keyframes.','RGB frames and the current geometry','Correspondence targets, confidences and keyframe graph'],
   ['Reliability fusion',[686,56,560,520],['evidence','edge','patch','weights','aux'],'Cross-view features estimate dynamic uncertainty. Edge alignment and patch agreement adjust the reliability of existing matches.','Frontend confidence, DINO features, edge and patch cues','Base weights with dynamic reliability; auxiliary weights without it'],
-  ['Metric3D depth anchor',[398,458,244,79],['prior','depth','anchor'],'Metric3D supplies a depth anchor for each keyframe. It constrains base BA, not the focal solver.','Keyframe RGB and initialization focal scale','Metric inverse-depth prior'],
+  ['Metric3D depth anchor',[398,458,244,79],['prior','depth','anchor'],'Metric3D anchors each keyframe’s depth during base bundle adjustment.','Keyframe RGB and initialization focal scale','Metric inverse-depth prior'],
   ['VGGT-Ω priors',[1292,522,219,79],['prefix','patch','confidence','focal'],'A short video prefix initializes shared intrinsics. Patch cues weight matches, while confidence schedules recovery.','Video prefix and selected keyframes','Initial intrinsics, patch reliability and recovery confidence'],
   ['Reliability-weighted base BA',[686,629,559,131],['weights','anchor','base','resume'],'Base bundle adjustment stabilizes poses and inverse depths while holding intrinsics fixed.','Weighted correspondences and metric inverse depth','Base pose–depth state at the current intrinsics'],
   ['Shared-focal coupled BA',[1331,629,503,131],['base','resume','focal','verify'],'From the base state, the solver jointly refines one shared focal length, poses and inverse depths. The principal point and focal ratio stay fixed.','Base state, correspondence targets, auxiliary weights and focal prior','Coupled candidate: focal length, poses and inverse depths'],
@@ -22,13 +22,6 @@ const stages = [
   ['Return to tracking',[1249,696,80,72],['resume'],'Tracking continues from the retained state, using its intrinsics in subsequent base BA updates.','Retained intrinsics, poses and inverse depths','Geometry for subsequent tracking updates']
 ];
 
-// Supplement: tab:supp_tum_intrinsic_accuracy and tab:supp_early_focal_freezing.
-const tum = [
-  ['Sitting / halfsphere',1.486,.353,.847,.674],['Sitting / rpy',2.513,9.162,.963,.560],
-  ['Sitting / static',1.050,4.820,3.193,1.050],['Sitting / xyz',2.863,4.559,2.757,.436],
-  ['Walking / halfsphere',.907,.354,.518,.687],['Walking / rpy',.452,10.142,1.320,.819],
-  ['Walking / static',1.126,3.223,2.660,1.126],['Walking / xyz',2.335,1.890,1.428,.452]
-];
 export function mountPaperDetails() {
   const by=id=>document.getElementById(id);
   const frame=by('depth-frame'),view=by('depth-view'),ref=by('depth-ref'),split=by('depth-split');
@@ -83,21 +76,4 @@ export function mountPaperDetails() {
   });
   select.addEventListener('change',()=>{chosen=Number(select.value);show(chosen,'static');});show(chosen);
 
-  function table(id,caption,headers,rows){
-    const t=document.createElement('table'),cap=t.createCaption();cap.textContent=caption;cap.className='sr-only';
-    const h=t.createTHead().insertRow();
-    function cell(row,tag,value,scope){
-      const c=document.createElement(tag);if(scope)c.scope=scope;c.textContent=value;row.append(c);
-    }
-    headers.forEach(v=>cell(h,'th',v,'col'));
-    const body=t.createTBody();
-    rows.forEach(([label,...values])=>{const row=body.insertRow();cell(row,'th',label,'row');values.forEach(v=>cell(row,'td',v));});
-    by(id).append(t);
-  }
-  table('calib-sequences','Per-sequence relative focal error (%) on TUM Dynamic',
-    ['Sequence','VGGT-Ω init.','DroidCalib (12 fr.)','DroidCalib (full)','WildSLAM'],
-    [...tum.map(([name,...v])=>[name,...v.map(n=>n.toFixed(3))]),['Mean ± SD','1.592 ± 0.871','4.313 ± 3.708','1.711 ± 1.011','0.726 ± 0.258']]);
-  table('calib-freeze','Effect of early focal freezing',
-    ['Focal policy','Bonn ATE (m)','Bonn focal (%)','Downtown ATE (m)','Downtown focal (%)'],
-    [['Fixed initialization','0.0261','4.36','0.8137','6.50'],['Early freeze','0.0241','2.01','0.4856','4.38'],['Full online refinement','0.0221','1.38','0.3137','2.10']]);
 }

@@ -73,7 +73,7 @@ class MediaGroup {
 
 const rgb=$('#rgb-video'),cue=$('#cue-video'),cloud=$('#cloud-video');
 const sceneGroup=new MediaGroup([rgb,cue,cloud],$('#scene-play'),$('#scene-progress'),$('.media-layout'));
-let activeScene='night';
+let activeScene=$('[data-scene][aria-selected="true"]').dataset.scene;
 function setMedia(v,name) {
   v.pause();v.removeAttribute('src');v.dataset.lazySrc=`assets/${name}.mp4`;v.poster=`assets/${name}.jpg`;
 }

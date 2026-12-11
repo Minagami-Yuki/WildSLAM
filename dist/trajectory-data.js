@@ -37,7 +37,7 @@ export const trajectorySequences = [
     "methods": [
       {
         "id": "wildpose_omega",
-        "name": "WildPose*"
+        "name": "WildPose"
       },
       {
         "id": "pi3mos",
@@ -90,7 +90,7 @@ export const trajectorySequences = [
     "methods": [
       {
         "id": "wildpose_omega",
-        "name": "WildPose*"
+        "name": "WildPose"
       },
       {
         "id": "pi3mos",
@@ -241,11 +241,11 @@ export const trajectorySequences = [
     "methods": [
       {
         "id": "droidw_omega",
-        "name": "DROID-W*"
+        "name": "DROID-W"
       },
       {
         "id": "wildpose_omega",
-        "name": "WildPose*"
+        "name": "WildPose"
       },
       {
         "id": "pi3mos",
