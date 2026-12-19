@@ -5,7 +5,8 @@
 </p>
 <p align="center">
   <a href="https://minagami-yuki.github.io/WildSLAM/">Project Page</a> ·
-  <a href="https://minagami-yuki.github.io/WildSLAM/#video">Video</a>
+  <a href="dist/assets/paper.pdf">Paper</a> ·
+  <a href="dist/assets/supplementary.pdf">Supplementary Material</a>
 </p>
 
 <p align="center"><a href="https://minagami-yuki.github.io/WildSLAM/#explore"><img src="dist/assets/paper-teaser.webp" width="900" alt="WildSLAM tracks the camera and reconstructs the scene from monocular video. Open the interactive results."></a></p>
@@ -14,7 +15,7 @@
 
 ## News
 
-- **December 2026:** The project page and video are live. The SLAM implementation will be released here.
+- **December 2026:** The paper and supplementary material are available. The SLAM implementation will be released here.
 
 ## How It Works
 

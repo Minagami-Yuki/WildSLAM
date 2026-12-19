@@ -22,9 +22,13 @@ assert.ok(html.includes('class="method-overview"'));
 assert.ok(html.includes('id="trajectory-rgb"'));
 assert.ok(!html.includes('Research at a glance'));
 assert.ok(!html.includes('id="teaser"'));
-assert.ok(html.includes('data-src="assets/hero-cyberpunk-overview.mp4"'));
-assert.ok(fs.existsSync(new URL('assets/hero-cyberpunk-overview.mp4',root)));
+assert.doesNotMatch(html, /(?:href="#video"|id="video"|id="hero-demo"|presentation\.mp4|hero-cyberpunk-overview\.mp4)/);
+assert.ok(html.includes('src="assets/hero-cyberpunk-poster.webp"'));
 assert.ok(fs.existsSync(new URL('assets/hero-cyberpunk-poster.webp',root)));
+for (const name of ['paper.pdf', 'supplementary.pdf']) {
+  assert.ok(html.includes(`href="assets/${name}"`), `Missing PDF link: ${name}`);
+  assert.equal(fs.readFileSync(new URL(`assets/${name}`, root)).subarray(0, 5).toString(), '%PDF-');
+}
 assert.ok(html.includes('assets/wildslam-logo.svg'));
 assert.equal(trajectorySequences.length,7);
 for(const sequence of trajectorySequences){
