@@ -6,6 +6,8 @@ import {benchmarks,methods,focalMethods,scenes} from './dist/data.js';
 import {trajectorySequences} from './dist/trajectory-data.js';
 const root=new URL('./dist/',import.meta.url);
 const html=fs.readFileSync(new URL('index.html',root),'utf8');
+assert.ok(html.includes('<title>WildSLAM: Toward SLAM in the Wild by Grounding 3D Foundation Priors</title>'));
+assert.ok(html.includes('<link rel="canonical" href="https://minagami-yuki.github.io/WildSLAM/">'));
 const refs=[...html.matchAll(/(?:src|href|poster|data-image|data-lazy-src)="([^"#]+)"/g)].map(m=>m[1]).filter(s=>!s.includes(':'));
 for(const ref of refs)assert.ok(fs.existsSync(new URL(ref,root)),`Missing asset: ${ref}`);
 const sceneOrder = [...html.matchAll(/data-scene="([^"]+)"/g)].map(m => m[1]);

@@ -1,4 +1,4 @@
-// Transcribed from the canonical CVPR2027 TeX on 2026-12-02.
+// Tracking and calibration results from the WildSLAM manuscript.
 // null is unavailable, "OOM" is out of memory. Neither is a numerical score.
 export const benchmarks = [
   {name:'Bonn',label:'Bonn',unit:'cm'},
